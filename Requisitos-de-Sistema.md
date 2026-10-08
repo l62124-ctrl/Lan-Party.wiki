@@ -10,8 +10,8 @@
   * **RS-2.1:** O sistema disponibiliza um formulário de registo para pedir e-mail, nome e palavra-passe.
   * **RS-2.2:** O sistema valida se o e-mail inserido já existe na base de dados e exige uma palavra-passe segura.
 
-* **RU-3:** Qualquer pessoa pode mudar as suas informações no perfil e escolher o seu nome de jogo (Gamertag).
-  * **RS-3.1:** O sistema permite guardar alterações aos dados do perfil e garante que não existem dois jogadores com o mesmo Gamertag.
+* **RU-3:** Qualquer pessoa pode mudar as suas informações no perfil e escolher o seu nome de jogo.
+  * **RS-3.1:** O sistema permite guardar alterações aos dados do perfil e garante que não existem dois jogadores com o mesmo nome do jogador.
 
 ### Secção 2: comprar bilhete e entrar no evento
 
@@ -41,15 +41,13 @@
 ### Secção 4: Resultado das Partidas
 
 * **RU-10:** O staff insere quem ganhou cada jogo para a árvore do torneio atualizar.
-  * **RS-10.1:** O sistema permite ao staff submeter as pontuações e passa automaticamente o vencedor para a fase seguinte da tabela (*bracket*).
-
+  * **RS-10.1:** O sistema permite ao staff submeter as pontuações e avança automaticamente o vencedor para a fase seguinte da árvore do torneio.
 * **RU-11:** Quem está no evento ou em casa pode ver os resultados e quem está a ganhar em tempo real.
-  * **RS-11.1:** O sistema atualiza a página de resultados no ecrã do utilizador de forma automática (usando *WebSockets*), sem exigir que a pessoa recarregue a página.
-
+  * **RS-11.1:** O sistema atualiza a página de resultados no ecrã do utilizador de forma automática e imediata, sem ser necessário recarregar a página.
 * **RU-12:** Qualquer pessoa pode ver quem foram os vencedores dos torneios anteriores.
   * **RS-12.1:** O sistema guarda numa tabela de histórico o registo dos vencedores e classificações dos torneios já terminados.
 
 ### Secção 5: Painel de Organização 
 
 * **RU-13:** A equipa do NEEI tem uma área privada onde vê quantas pessoas já se inscreveram e quanto dinheiro entrou.
-  * **RS-13.1:** O sistema apresenta um dashboard com gráficos de contagem de inscritos em tempo real e o total de receita acumulada.
+  * **RS-13.1:** O sistema apresenta um painel de controlo com gráficos de contagem de inscritos em tempo real e o total de receita acumulada.
