@@ -2,20 +2,20 @@
 
 ### Secção 1: Login e Perfil
 
-***RU-1:** Quem é da faculdade pode entrar com a conta da universidade e não paga bilhete.
+* **RU-1:** Quem é da faculdade pode entrar com a conta da universidade e não paga bilhete.
   * **RS-1.1:** O sistema liga-se ao servidor de autenticação (SSO) da universidade para verificar as credenciais dos alunos.
   * **RS-1.2:** O sistema atribui automaticamente o valor de 0€ à inscrição assim que confirma que o login veio do SSO.
 
-***RU-2:** Quem vem de fora pode criar uma conta normal com e-mail e palavra-passe.
+* **RU-2:** Quem vem de fora pode criar uma conta normal com e-mail e palavra-passe.
   * **RS-2.1:** O sistema disponibiliza um formulário de registo para pedir e-mail, nome e palavra-passe.
   * **RS-2.2:** O sistema valida se o e-mail inserido já existe na base de dados e exige uma palavra-passe segura.
 
-***RU-3:** Qualquer pessoa pode mudar as suas informações no perfil e escolher o seu nome de jogo (Gamertag).
+* **RU-3:** Qualquer pessoa pode mudar as suas informações no perfil e escolher o seu nome de jogo (Gamertag).
   * **RS-3.1:** O sistema permite guardar alterações aos dados do perfil e garante que não existem dois jogadores com o mesmo Gamertag.
 
 ### Secção 2: comprar bilhete e entrar no evento
 
-***RU-4:** Os participantes podem inscrever-se até ao limite de 5000 vagas.
+* **RU-4:** Os participantes podem inscrever-se até ao limite de 5000 vagas.
   * **RS-4.1:** O sistema regista a inscrição e retira 1 vaga ao total de 5000.
   * **RS-4.2:** O sistema bloqueia o botão de inscrição e mostra uma mensagem de "Esgotado" assim que a contagem chegar a 5000.
 
