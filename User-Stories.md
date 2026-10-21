@@ -3,7 +3,8 @@
 * **US-01 (relacionada com RU-01):** Como estudante da faculdade, quero entrar com minha conta da universidade para não ter de pagar entrada. 
 * **US-02 (relacionada com RU-02):** Como visitante externo, quero criar uma conta com e-mail e senha para que eu consiga me inscrever. 
 * **US-03 (relacionada com RU-03):** Como jogador, quero alterar meu perfil e escolher meu Gamertag para ser identificado nos jogos. 
-### Módulo 2: Inscrições e Entradas * **US-04 (relacionado com RU-04):** Como participante, quero me inscrever no site para garantir uma das 5000 vagas.
+### Módulo 2: Inscrições e Entradas 
+* **US-04 (relacionado com RU-04):** Como participante, quero me inscrever no site para garantir uma das 5000 vagas.
  * **US-05 (relacionada com RU-05):** Como visitante externo, quero pagar a inscrição por MB WAY, Multibanco ou Cartão para ter minha vaga confirmada.
  * **US-06 (relacionado a RU-06):** Como inscrito, quero ter meu ingresso com QR Code no celular para entrar facilmente no recinto. 
 * **US-07 (relacionada com RU-07):** Como membro da equipe, quero ler os QR Codes dos bilhetes com o celular para dar acesso às pessoas na entrada.
