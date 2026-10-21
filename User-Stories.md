@@ -9,7 +9,9 @@
 * **US-07 (relacionada com RU-07):** Como membro da equipe, quero ler os QR Codes dos bilhetes com o celular para dar acesso às pessoas na entrada.
  ### Módulo 3: Torneios e Equipes 
 * **US-08 (relacionado com RU-08):** Como jogador, quero criar ou juntar-me a uma equipe para jogar nossos torneios do evento.
- * **US-09 (relacionado com RU-09):** Como equipe do evento, quero criar os torneios, definir as regras e marcar os horários dos jogos. ### Módulo 4: Resultados e Classificações
+ * **US-09 (relacionado com RU-09):** Como equipe do evento, quero criar os torneios, definir as regras e marcar os horários dos jogos. 
+ ### Módulo 4: Resultados e Classificações
+
  * **US-10 (relacionado com RU-10):** Como equipe do evento, quero inserir as pontuações dos jogos para a árvore do torneio atualizar o vencedor.
  * **US-11 (relacionado com RU-11):** Como participante ou espetador, quero ver os resultados dos jogos em tempo real para saber quem está a ganhar.
  * **US-12 (relacionado com RU-12):** Como usuário, quero consultar o histórico de torneios anteriores para saber quem foram os vencedores passados. 
