@@ -1,28 +1,27 @@
 # Diagrama de Classes
 
-Esta página documenta a estrutura estática do sistema da LAN Party 2026, incluindo as classes, atributos, operações e os relacionamentos entre entidades.
+Esta página apresenta a modelação da estrutura estática do sistema da LAN Party 2026, com a definição das classes, atributos, operações e as respetivas relações.
 
+---
 
+## 1. Identificação das Classes
 
-## 1. Identificação e Definição das Classes
+* **Utilizador:** Classe base que representa qualquer utilizador registado na plataforma.
+* **Aluno / Funcionário:** Utilizador da universidade que entra via SSO e não paga inscrição.
+* **Participante Externo:** Utilizador externo que cria conta e realiza o pagamento da inscrição.
+* **Inscrição:** Registo da participação do utilizador no evento.
+* **Pagamento:** Registo financeiro da transação da inscrição (MB WAY / Multibanco).
+* **Bilhete:** Bilhete digital com o código QR Code gerado após confirmação.
+* **Equipa:** Conjunto de participantes associados para competir nos torneios.
+* **Torneio:** Modalidade de competição gerida pela organização.
+* **Jogo:** Partida individual realizada no âmbito de um torneio.
+* **PainelControlo:** Módulo de gestão e consulta de estatísticas do evento.
 
-* **Utilizador (Classe Base/Abstrata):** Representa qualquer conta registada na plataforma.
-* **AlunoFuncionario:** Utilizador autenticado via SSO da universidade com isenção de pagamento.
-* **ParticipanteExterno:** Utilizador externo que cria conta com e-mail/palavra-passe e paga taxa de inscrição.
-* **Inscricao:** Registo da participação de um utilizador no evento.
-* **Pagamento:** Registo financeiro associado às inscrições pagas (MB WAY / Multibanco).
-* **Bilhete:** Comprovativo digital de entrada contendo o QR Code assinado.
-* **Equipa:** Grupo de participantes registados para competir num determinado torneio.
-* **Torneio:** Competição modalidade e-sports com regras, formato de chave e partidas.
-* **Jogo:** Partida individual entre duas equipas num torneio.
-* **Staff:** Membro da organização responsável por validar bilhetes e registar pontuações.
-* **PainelControlo:** Entidade de gestão global acessível pelos Administradores (NEEI).
-
-
+---
 
 ## 2. Atributos e Operações das Classes
 
-### Class: Utilizador
+### Classe: Utilizador (Classe Base)
 * **Atributos:**
   * `- idUtilizador: int`
   * `- nome: String`
@@ -31,21 +30,21 @@ Esta página documenta a estrutura estática do sistema da LAN Party 2026, inclu
   * `+ autenticar(): boolean`
   * `+ consultarPerfil(): void`
 
-### Class: AlunoFuncionario (herda de Utilizador)
+### Classe: Aluno / Funcionário (Herda de Utilizador)
 * **Atributos:**
   * `- numeroMecanografico: String`
   * `- cursoDepartamento: String`
 * **Operações:**
   * `+ validarSSO(): boolean`
 
-### Class: ParticipanteExterno (herda de Utilizador)
+### Classe: Participante Externo (Herda de Utilizador)
 * **Atributos:**
   * `- palavraPasse: String`
   * `- telefone: String`
 * **Operações:**
   * `+ criarConta(): void`
 
-### Class: Inscricao
+### Classe: Inscrição
 * **Atributos:**
   * `- idInscricao: int`
   * `- dataInscricao: Date`
@@ -55,17 +54,17 @@ Esta página documenta a estrutura estática do sistema da LAN Party 2026, inclu
   * `+ confirmarInscricao(): void`
   * `+ cancelarInscricao(): void`
 
-### Class: Pagamento
+### Classe: Pagamento
 * **Atributos:**
   * `- idPagamento: int`
-  * `- metodo: String` (MBWAY / Multibanco)
+  * `- metodo: String`
   * `- referencia: String`
   * `- estado: String`
 * **Operações:**
   * `+ processarPagamento(): boolean`
   * `+ emitirComprovativo(): void`
 
-### Class: Bilhete
+### Classe: Bilhete
 * **Atributos:**
   * `- idBilhete: int`
   * `- codigoQRCode: String`
@@ -74,49 +73,47 @@ Esta página documenta a estrutura estática do sistema da LAN Party 2026, inclu
   * `+ gerarQRCode(): String`
   * `+ marcarComoUtilizado(): void`
 
-### Class: Equipa
+### Classe: Equipa
 * **Atributos:**
   * `- idEquipa: int`
   * `- nomeEquipa: String`
   * `- capitaoId: int`
 * **Operações:**
-  * `+ adicionarMembro(utilizador: Utilizador): void`
-  * `+ removerMembro(utilizador: Utilizador): void`
+  * `+ adicionarMembro(): void`
+  * `+ removerMembro(): void`
 
-### Class: Torneio
+### Classe: Torneio
 * **Atributos:**
   * `- idTorneio: int`
   * `- nomeJogo: String`
-  * `- formato: String`
   * `- limiteEquipas: int`
 * **Operações:**
   * `+ gerarChaveTorneio(): void`
   * `+ atualizarClassificacao(): void`
 
-### Class: Jogo
+### Classe: Jogo
 * **Atributos:**
   * `- idJogo: int`
   * `- resultadoEquipa1: int`
   * `- resultadoEquipa2: int`
   * `- estadoJogo: String`
 * **Operações:**
-  * `+ registarResultado(p1: int, p2: int): void`
+  * `+ registarResultado(): void`
 
-
+---
 
 ## 3. Relações e Associações
 
-* **Herança (Generalização):** `AlunoFuncionario` e `ParticipanteExterno` herdam de `Utilizador`.
-* **Associação (1 a 1..*):** Um `Utilizador` realiza 1 `Inscricao`.
-* **Associação Opcional (1 a 0..1):** Uma `Inscricao` pode ter 1 `Pagamento` (se for externo).
-* **Composição (1 a 1):** Uma `Inscricao` gera exatamente 1 `Bilhete`.
-* **Agregação (1 a 1..*):** Vários `Utilizadores` compõem uma `Equipa`.
-* **Associação (1..* a 1..*):** Várias `Equipas` participam em 1 ou mais `Torneios`.
-* **Composição (1 a 1..*):** Um `Torneio` é composto por múltiplos `Jogos`.
+* **Herança (Generalização):** `Aluno / Funcionário` e `Participante Externo` herdam da classe `Utilizador`.
+* **Associação:** O `Utilizador` faz 1 pedido de `Inscrição`.
+* **Associação Opcional (0..1 a 1):** A `Inscrição` de um participante externo exige 1 `Pagamento` (para alunos via SSO o pagamento é 0).
+* **Composição:** Cada `Inscrição` confirmada gera 1 `Bilhete`.
+* **Associação de Grupo:** Vários `Utilizadores` associam-se para formar uma `Equipa`.
+* **Composição / Agregação:** O `Torneio` é composto por vários `Jogos`, e as `Equipas` competem nesses jogos.
+* **Interação de Gestão:** O `Staff` valida o `Bilhete` e regista os resultados dos `Jogos`. O `Administrador NEEI` consulta o `PainelControlo`.
 
 ---
 
 ## 4. Diagrama de Classes
 
-*(Imagem do Visual Paradigm)*
 
