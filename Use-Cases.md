@@ -1,4 +1,4 @@
-#Use Cases
+## Use Cases
 
 Esta página apresenta os Atores, os Casos de Uso, as relações entre eles e as descrições dos fluxos do sistema para a LAN Party.
 
@@ -93,6 +93,6 @@ Esta página apresenta os Atores, os Casos de Uso, as relações entre eles e as
 
 ## 5. Diagrama de Casos de Uso
 
-*(O diagrama desenhado no Visual Paradigm  aqui)
+(O diagrama desenhado no Visual Paradigm  aqui)
 
 <img width="826" height="637" alt="Captura de ecrã 2026-10-29, às 12 54 04" src="https://github.com/user-attachments/assets/7ffb4056-4dff-49a9-924c-cdeb9de3379f" />
