@@ -1,3 +1,5 @@
+
+<img width="1120" height="731" alt="Order Processing Class Diagram Example-4" src="https://github.com/user-attachments/assets/8737f019-d530-48b5-bc80-fb13108396e9" />
 # Diagrama de Classes
 
 Esta página apresenta a modelação da estrutura estática do sistema da LAN Party 2026, com a definição das classes, atributos, operações e as respetivas relações.
