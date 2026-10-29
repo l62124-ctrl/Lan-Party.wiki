@@ -36,7 +36,7 @@
  4. O sistema da universidade confirma a identidade e devolve a resposta positiva.
  5. O sistema inicia a sessão do usuário e aplica automaticamente o estatuto de isenção de pagamento. 
 * **Fluxo Alternativo (Credenciais Inválidas):
-** * 4a. O sistema da universidade recusa as credenciais. 
+* 4a. O sistema da universidade recusa as credenciais. 
 * 4b. É apresentada uma mensagem de erro e o usuário é convidado a tentar novamente ou recuperar a senha no portal da faculdade.
 
   ### UC03: Inscrever no Evento 
@@ -48,11 +48,11 @@
 3. Se o usuário para Aluno/Funcionário (SSO), o sistema confirma a inscrição imediatamente com custo 0€. 
 4. O sistema gera o bilhete digital com QR Code e envia por e-mail/perfil.
 * **Fluxo Alternativo A (Participante Externo - Requer Pagamento):
-*** 3a. O sistema identifica que é um participante externo e ativo o caso de uso
+* 3a. O sistema identifica que é um participante externo e ativo o caso de uso
 **UC04 (Processar Pagamento)**. 
 * 3b. Após a confirmação do pagamento, o sistema gera o bilhete com QR Code. 
 * **Fluxo Alternativo B (Lotação Esgotada):
-** * 2a. O sistema deteta que já foram atingidas como 5000 vagas. 
+* 2a. O sistema deteta que já foram atingidas como 5000 vagas. 
 * 2b. O sistema bloqueia a inscrição e apresenta a mensagem "Inscrições Esgotadas". 
 ### UC05: Validar Entrada no Evento (Código QR) 
 * **Diretor:** Equipe / Organizador.
@@ -63,7 +63,7 @@
 3. O sistema verifica a assinatura do código na base de dados e confirma que o bilhete é válido e "Não Utilizado". 
 4. O sistema marca o bilhete como "Utilizado" e mostra um sinal verde de acesso autorizado na tela da equipe. 
 * **Fluxo Alternativo (Bilhete Já Utilizado ou Inválido):
-** * 3a. O sistema deteta que o bilhete já foi lido anteriormente ou não existe na base de dados. 
+* 3a. O sistema deteta que o bilhete já foi lido anteriormente ou não existe na base de dados. 
 * 3b. O sistema emite um alerta sonoro/visual vermelho de "Acesso Recusado" e impede a entrada.
 
   ### UC07: Inserir e Atualizar Resultados dos Jogos
@@ -75,7 +75,7 @@
  3. O sistema valida os dados e avança automaticamente o vencedor para a fase seguinte da árvore do torneio. 
 4. O sistema atualiza a tabela de resultados públicos em tempo real para os espectadores. 
 * **Fluxo Alternativo (Dados Incompletos ou Empate Não Permitido):
-** * 2a. A equipe submete um resultado inválido (ex: empate no jogo a feijões/eliminação direta). 
+* 2a. A equipe submete um resultado inválido (ex: empate no jogo a feijões/eliminação direta). 
 * 2b. O sistema alerta para a necessidade de desempatar e não grave o resultado até ser corrigido.
   ## 5. Diagrama de Casos de Uso 
 *(Imagem do diagrama exportado do Paradigma Visual)
