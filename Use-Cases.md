@@ -78,6 +78,6 @@
 * 2a. A equipe submete um resultado inválido (ex: empate no jogo a feijões/eliminação direta). 
 * 2b. O sistema alerta para a necessidade de desempatar e não grave o resultado até ser corrigido.
   ## 5. Diagrama de Casos de Uso 
-*(Imagem do diagrama exportado do Paradigma Visual)
-* 
+(Imagem do diagrama exportado do Paradigma Visual)
+
 <img width="826" height="637" alt="Captura de ecrã 2026-10-29, às 12 54 04" src="https://github.com/user-attachments/assets/7ffb4056-4dff-49a9-924c-cdeb9de3379f" />
