@@ -1,83 +1,98 @@
-# Casos de Uso (Casos de Uso)
+#Use Cases
 
- Esta página documenta os atores, os Casos de Uso identificados, as relações de inclusão/extensão e a descrição detalhada dos fluxos do sistema da LAN Party.
+Esta página apresenta os Atores, os Casos de Uso, as relações entre eles e as descrições dos fluxos do sistema para a LAN Party.
 
- ## 1. Atores do Sistema 
-* **Aluno / Funcionário / Funcionário-,
- * **Participante Externo:** Usuário sem vínculo à universidade que se registra manualmente e paga a taxa de inscrição.
- * **Jogador / Capitão:** Participante (interno ou externo) que gere o seu perfil, cria ou junta-se a equipes e joga nos torneios. 
-* **Equipe / Organizador:** Elemento da organização (NEEI) responsável por gerenciar torneios, validar entradas no recinto e inserir pontuações. 
-* **Administrador (NEEI):** Gestor do evento com acesso ao painel de controle global de inscrições e receitas. 
-* **Sistema de Pagamentos / SSO:** Sistemas externos que se comunicam com a plataforma. 
 
- ## 2. Lista de Casos de Uso Identificados 
-* **UC01:** Efetuar Autenticação Institucional (SSO) 
-* **UC02:** Criar Conta Externa 
-* **UC03:** Inscrever no Evento
- * **UC04:** Processar Pagamento
- * **UC05:** Validar Entrada no Evento (Código QR) 
-* **UC06:** Gerir Equipas e Torneios
- * **UC07:** Inserir e Atualizar Resultados dos Jogos 
-* **UC08:** Consultar Painel de Controle da Organização
+## 1. Atores do Sistema
 
- ## 3. Ações Comuns (Relações Incluem e Estendem)
- * **Ação Comum de Autenticação (`<<include>>`):** Os casos de uso de inscrição no evento, gestão de equipamentos e consulta do painel exigem que o usuário esteja autenticado no sistema. 
-* **Ação Comum de Pagamento (`<<extender>>`):** O caso de uso **Processar Pagamento (UC04)** estende o **Inscrever no Evento (UC03)**, sendo executado apenas quando a inscrição é feita por um Participante Externo.
- * **Ação Comum de Geração de Bilhete (`<<include>>`):** A criação do bilhete com QR Code é obrigatoriamente executada após a confirmação da inscrição (seja por isenção SSO ou confirmação de pagamento).
+* **Aluno / Funcionário:** Utilizador da faculdade que entra com a conta da universidade (SSO) e não paga inscrição.
+* **Participante Externo:** Utilizador sem ligação à universidade que cria conta e paga a inscrição.
+* **Jogador / Capitão:** Participante que gere a sua conta, cria ou junta-se a equipas e joga nos torneios.
+* **Staff:** Elemento da organização (NEEI) que lê os QR Codes na entrada e insere os resultados dos jogos.
+* **Administrador (NEEI):** Responsável da organização que consulta o painel de controlo com as métricas globais do evento.
+* **Sistema de SSO / Pagamentos:** Sistemas externos que validam as credenciais da universidade e processam pagamentos.
 
- ## 4. Descrição Detalhada dos Casos de Uso
- ### UC01: Efetuar Autenticação Institucional (SSO) 
-* **Diretor:** Aluno / Funcionário.
- * **Pré-condição:** O usuário tem uma conta ativa na universidade.
- * **Fluxo Normal:** 
-1. O usuário escolhe a opção "Entrar com conta da Universidade". 
-2. O sistema redireciona o usuário para a página oficial de autenticação da universidade. 
-3. O usuário insere as suas credenciais institucionais.
- 4. O sistema da universidade confirma a identidade e devolve a resposta positiva.
- 5. O sistema inicia a sessão do usuário e aplica automaticamente o estatuto de isenção de pagamento. 
-* **Fluxo Alternativo (Credenciais Inválidas):
-* 4a. O sistema da universidade recusa as credenciais. 
-* 4b. É apresentada uma mensagem de erro e o usuário é convidado a tentar novamente ou recuperar a senha no portal da faculdade.
 
-  ### UC03: Inscrever no Evento 
-* **Ator Principal:** Aluno / Funcionário ou Participante Externo. 
-* **Pré-condição:** O usuário está autenticado no site e existem vagas disponíveis (< 5000). 
-* **Fluxo Normal:** 
-1. O usuário acede a página de inscrição e clique em "Garantir Vaga".
- 2. O sistema verifica que o número total de inscrições é inferior a 5000. 
-3. Se o usuário para Aluno/Funcionário (SSO), o sistema confirma a inscrição imediatamente com custo 0€. 
-4. O sistema gera o bilhete digital com QR Code e envia por e-mail/perfil.
-* **Fluxo Alternativo A (Participante Externo - Requer Pagamento):
-* 3a. O sistema identifica que é um participante externo e ativo o caso de uso
-**UC04 (Processar Pagamento)**. 
-* 3b. Após a confirmação do pagamento, o sistema gera o bilhete com QR Code. 
-* **Fluxo Alternativo B (Lotação Esgotada):
-* 2a. O sistema deteta que já foram atingidas como 5000 vagas. 
-* 2b. O sistema bloqueia a inscrição e apresenta a mensagem "Inscrições Esgotadas". 
-### UC05: Validar Entrada no Evento (Código QR) 
-* **Diretor:** Equipe / Organizador.
- * **Pré-condição:** O participante apresenta o QR Code do bilhete no celular na entrada do recinto.
- * **Fluxo Normal:** 
-1. O elemento da equipe abre a ferramenta de validação na câmera do seu celular.
- 2. A equipe faz o *escaneie* o QR Code do participante. 
-3. O sistema verifica a assinatura do código na base de dados e confirma que o bilhete é válido e "Não Utilizado". 
-4. O sistema marca o bilhete como "Utilizado" e mostra um sinal verde de acesso autorizado na tela da equipe. 
-* **Fluxo Alternativo (Bilhete Já Utilizado ou Inválido):
-* 3a. O sistema deteta que o bilhete já foi lido anteriormente ou não existe na base de dados. 
-* 3b. O sistema emite um alerta sonoro/visual vermelho de "Acesso Recusado" e impede a entrada.
 
-  ### UC07: Inserir e Atualizar Resultados dos Jogos
- * **Diretor:** Equipe / Organizador. 
-* **Pré-condição:** A equipe está autenticada e o jogo do torneio foi concluído.
-* **Fluxo Normal:
-** 1. A equipe seleciona a partida correspondente no painel do torneio. 
-2. A equipe insere o resultado final (ex: pontuação de cada equipe) e clique em "Submeter Resulto".
- 3. O sistema valida os dados e avança automaticamente o vencedor para a fase seguinte da árvore do torneio. 
-4. O sistema atualiza a tabela de resultados públicos em tempo real para os espectadores. 
-* **Fluxo Alternativo (Dados Incompletos ou Empate Não Permitido):
-* 2a. A equipe submete um resultado inválido (ex: empate no jogo a feijões/eliminação direta). 
-* 2b. O sistema alerta para a necessidade de desempatar e não grave o resultado até ser corrigido.
-  ## 5. Diagrama de Casos de Uso 
-(Imagem do diagrama exportado do Paradigma Visual)
+## 2. Lista de Casos de Uso
+
+* **UC-01:** Autenticar via SSO Institucional
+* **UC-02:** Criar Conta Externa
+* **UC-03:** Inscrever no Evento
+* **UC-04:** Processar Pagamento
+* **UC-05:** Validar Entrada com QR Code
+* **UC-06:** Criar e Gerir Equipas
+* **UC-07:** Inserir Resultados do Torneio
+* **UC-08:** Consultar Painel de Controlo
+
+
+
+## 3. Ações Comuns (Relações Include e Extend)
+
+* **Autenticação (`<<include>>`):** Para conseguir fazer a inscrição (UC-03), gerir equipas (UC-06) ou ver o painel (UC-08), o sistema exige que o utilizador esteja autenticado primeiro.
+* **Processar Pagamento (`<<extend>>`):** O caso de uso **Processar Pagamento (UC-04)** só é chamado na inscrição (UC-03) quando o participante é externo (não é aluno SSO).
+* **Gerar QR Code (`<<include>>`):** Assim que a inscrição fica confirmada (por SSO ou por pagamento), o sistema gera obrigatoriamente o bilhete com QR Code.
+
+
+
+## 4. Descrição Detalhada dos Casos de Uso
+
+### UC-01: Autenticar via SSO Institucional
+* **Ator:** Aluno / Funcionário
+* **Fluxo Normal:**
+  1. O utilizador clica em "Entrar com conta da Universidade".
+  2. O sistema redireciona para a página de login da universidade.
+  3. O utilizador coloca os dados institucionais e confirma.
+  4. O sistema valida as credenciais e entra na conta com bilhete gratuito (0€).
+* **Fluxo Alternativo (Dados errados):**
+  * 3a. A universidade rejeita os dados de login.
+  * 3b. O sistema mostra uma mensagem de erro e pede para tentar de novo.
+
+
+
+### UC-03: Inscrever no Evento
+* **Ator:** Aluno / Funcionário ou Participante Externo
+* **Fluxo Normal:**
+  1. O utilizador clica no botão "Inscrição no Evento".
+  2. O sistema confirma que ainda existem vagas disponíveis (< 5000).
+  3. Se for aluno SSO, o sistema confirma a vaga a 0€ e gera o bilhete com QR Code.
+* **Fluxo Alternativo A (Participante Externo):**
+  * 3a. O sistema deteta que é um utilizador externo e chama o **UC-04 (Processar Pagamento)**.
+  * 3b. Após o pagamento ser confirmado, o sistema gera o bilhete com QR Code.
+* **Fluxo Alternativo B (Vagas Esgotadas):**
+  * 2a. O sistema verifica que já se atingiu o limite de 5000 inscritos.
+  * 2b. O sistema bloqueia as inscrições e avisa que o evento está esgotado.
+
+
+
+### UC-05: Validar Entrada com QR Code
+* **Ator:** Staff
+* **Fluxo Normal:**
+  1. O elemento do staff abre o leitor na câmara do telemóvel.
+  2. Lê o QR Code do bilhete do participante.
+  3. O sistema valida que o bilhete é verdadeiro e que ainda não foi usado.
+  4. O sistema altera o estado para "Utilizado" e mostra sinal verde no ecrã.
+* **Fluxo Alternativo (Bilhete já usado ou inválido):**
+  * 3a. O sistema vê que o bilhete já deu entrada antes ou não existe na base de dados.
+  * 3b. O sistema mostra sinal vermelho de alerta e nega a entrada.
+
+
+
+### UC-07: Inserir Resultados do Torneio
+* **Ator:** Staff
+* **Fluxo Normal:**
+  1. O staff escolhe o jogo terminado na lista do torneio.
+  2. Preenche o resultado/pontuação e envia.
+  3. O sistema atualiza a árvore do torneio e passa o vencedor para a fase seguinte.
+  4. O sistema atualiza a tabela de resultados pública em tempo real.
+* **Fluxo Alternativo (Resultado Inválido):**
+  * 2a. O staff tenta submeter um resultado incompleto ou sem vencedor numa fase de eliminação.
+  * 2b. O sistema avisa que o resultado é inválido e não guarda as alterações até estar correto.
+
+
+
+## 5. Diagrama de Casos de Uso
+
+*(O diagrama desenhado no Visual Paradigm  aqui)
 
 <img width="826" height="637" alt="Captura de ecrã 2026-10-29, às 12 54 04" src="https://github.com/user-attachments/assets/7ffb4056-4dff-49a9-924c-cdeb9de3379f" />
